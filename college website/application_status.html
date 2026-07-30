@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Application Status</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+
+<div class="sidebar">
+
+
+<h2>Student Panel</h2>
+
+
+<ul>
+
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+Dashboard
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('profile') }}">
+My Profile
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('admission_form') }}">
+Admission Form
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('upload_documents') }}">
+Upload Documents
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('application_status') }}">
+Application Status
+</a>
+</li>
+
+
+
+<li>
+
+<a href="{{ url_for('download_application') }}">
+
+Download Application
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="{{ url_for('logout') }}"
+onclick="return confirmLogout();">
+
+Logout
+
+</a>
+
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+
+<div class="main-content">
+
+
+
+<div class="header">
+
+
+<h1>
+
+Application Status
+
+</h1>
+
+
+<p>
+
+Date :
+<span id="currentDate"></span>
+
+|
+
+Time :
+<span id="clock"></span>
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- STATUS CARD -->
+
+
+<div class="profile-box">
+
+
+<h2>
+
+Current Status
+
+</h2>
+
+
+<br>
+
+
+
+{% if status %}
+
+
+<table>
+
+
+<tr>
+
+<th>
+Application ID
+</th>
+
+
+<td>
+
+APP{{ session.get('student_id') }}
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<th>
+Student Name
+</th>
+
+
+<td>
+
+{{ session.get('student_name') }}
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<th>
+Course
+</th>
+
+
+<td>
+
+{{ status['course'] }}
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<th>
+Status
+</th>
+
+
+<td>
+
+
+{% if status['status']=="Approved" %}
+
+
+<span class="status-approved">
+
+Approved
+
+</span>
+
+
+{% elif status['status']=="Rejected" %}
+
+
+<span class="status-rejected">
+
+Rejected
+
+</span>
+
+
+{% else %}
+
+
+<span class="status-pending">
+
+Pending
+
+</span>
+
+
+{% endif %}
+
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<th>
+Remarks
+</th>
+
+
+<td>
+
+
+{% if status['status']=="Approved" %}
+
+
+Congratulations! Your admission has been approved.
+
+
+{% elif status['status']=="Rejected" %}
+
+
+Your application was rejected.
+
+
+{% else %}
+
+
+Your application is under verification.
+
+
+{% endif %}
+
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+
+{% else %}
+
+
+
+<h3>
+
+No Application Found
+
+</h3>
+
+
+<p>
+
+Please complete the admission form first.
+
+</p>
+
+
+
+<a href="{{ url_for('admission_form') }}"
+class="btn">
+
+Fill Admission Form
+
+</a>
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- APPLICATION PROGRESS -->
+
+
+<div class="profile-box">
+
+
+<h2>
+
+Application Progress
+
+</h2>
+
+
+<br>
+
+
+<table>
+
+
+<tr>
+
+<th>
+Step
+</th>
+
+
+<th>
+Status
+</th>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Registration Completed
+</td>
+
+
+<td>
+✅ Completed
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Admission Form Submitted
+</td>
+
+
+<td>
+
+{% if status %}
+
+✅ Completed
+
+{% else %}
+
+❌ Pending
+
+{% endif %}
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Documents Uploaded
+</td>
+
+
+<td>
+
+⏳ Verification Pending
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Document Verification
+</td>
+
+
+<td>
+
+⏳ Pending
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+Admission Approval
+</td>
+
+
+<td>
+
+{% if status and status['status']=="Approved" %}
+
+✅ Approved
+
+{% else %}
+
+⏳ Pending
+
+{% endif %}
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- IMPORTANT INSTRUCTIONS -->
+
+
+<div class="profile-box">
+
+
+<h2>
+
+Important Instructions
+
+</h2>
+
+
+
+<ul>
+
+
+<li>
+Carry all original certificates during admission.
+</li>
+
+
+<li>
+Pay admission fee before the due date.
+</li>
+
+
+<li>
+Visit college with parents/guardian.
+</li>
+
+
+<li>
+Check registered email regularly.
+</li>
+
+
+<li>
+Bring passport-size photographs.
+</li>
+
+
+</ul>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- DOWNLOAD APPLICATION -->
+
+
+<div class="profile-box">
+
+
+<h2>
+
+Download Application
+
+</h2>
+
+
+
+<p>
+
+Download your submitted admission application PDF.
+
+</p>
+
+
+<br>
+
+
+<a href="{{ url_for('download_application') }}"
+class="btn">
+
+
+Download Application PDF
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+
+
+<div class="footer">
+
+
+<p>
+
+© 2026 College Admission Portal | All Rights Reserved
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Update Profile</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+<h2>Student Panel</h2>
+
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+Dashboard
+</a>
+</li>
+
+
+<li>
+<a href="{{ url_for('profile') }}">
+My Profile
+</a>
+</li>
+
+
+<li>
+<a href="{{ url_for('logout') }}">
+Logout
+</a>
+</li>
+
+
+</ul>
+
+</div>
+
+
+
+
+<div class="main-content">
+
+
+<div class="header">
+
+<h1>
+Update Profile Details
+</h1>
+
+</div>
+
+
+
+
+<div class="profile-box">
+
+
+<form method="POST">
+
+
+<label>
+Full Name
+</label>
+
+<br>
+
+<input type="text"
+name="fullname"
+value="{{ student['fullname'] }}"
+required>
+
+
+<br><br>
+
+
+<label>
+Email
+</label>
+
+<br>
+
+<input type="email"
+name="email"
+value="{{ student['email'] }}"
+required>
+
+
+<br><br>
+
+
+<label>
+Phone
+</label>
+
+<br>
+
+<input type="text"
+name="phone"
+value="{{ student['phone'] }}"
+required>
+
+
+<br><br>
+
+
+
+<button type="submit"
+class="btn">
+
+Update Details
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+<div class="footer">
+
+<p>
+
+© 2026 College Admission Portal
+
+</p>
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

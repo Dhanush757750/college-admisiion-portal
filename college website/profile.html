@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Profile</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+
+<div class="sidebar">
+
+
+<h2>
+Student Panel
+</h2>
+
+
+
+<ul>
+
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fas fa-home"></i>
+Dashboard
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fas fa-user"></i>
+My Profile
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('admission_form') }}">
+<i class="fas fa-file-alt"></i>
+Admission Form
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('upload_documents') }}">
+<i class="fas fa-upload"></i>
+Upload Documents
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('application_status') }}">
+<i class="fas fa-check-circle"></i>
+Application Status
+</a>
+</li>
+
+
+
+<li>
+<a href="{{ url_for('download_application') }}">
+<i class="fas fa-download"></i>
+Download Application
+</a>
+</li>
+
+
+
+<li>
+
+<a href="{{ url_for('logout') }}"
+onclick="return confirmLogout();">
+
+<i class="fas fa-sign-out-alt"></i>
+
+Logout
+
+</a>
+
+</li>
+
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+
+<div class="main-content">
+
+
+
+<div class="header">
+
+
+<h1>
+My Profile
+</h1>
+
+
+<p>
+
+Date :
+<span id="currentDate"></span>
+
+|
+
+Time :
+<span id="clock"></span>
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= PROFILE IMAGE ================= -->
+
+
+<div class="profile-box"
+style="text-align:center;">
+
+
+
+{% if student["profile_image"] and student["profile_image"] != "default.png" %}
+
+
+<img src="{{ url_for('static',
+filename='uploads/profile_images/' + student['profile_image']) }}"
+
+alt="Profile Image"
+
+width="150"
+height="150"
+
+style="
+border-radius:50%;
+border:4px solid #0d6efd;
+object-fit:cover;
+">
+
+
+
+{% else %}
+
+
+
+<img src="{{ url_for('static',
+filename='images/default.png') }}"
+
+alt="Default Profile"
+
+width="150"
+height="150"
+
+style="
+border-radius:50%;
+border:4px solid #0d6efd;
+object-fit:cover;
+">
+
+
+
+{% endif %}
+
+
+
+
+
+<h2 style="margin-top:15px;">
+
+{{ student["fullname"] }}
+
+</h2>
+
+
+<p>
+Student
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= PERSONAL INFORMATION ================= -->
+
+
+<div class="profile-box">
+
+
+<h2>
+Personal Information
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+Full Name
+</th>
+
+
+<td>
+{{ student["fullname"] }}
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<th>
+Email
+</th>
+
+
+<td>
+{{ student["email"] }}
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<th>
+Phone
+</th>
+
+
+<td>
+{{ student["phone"] }}
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<th>
+Student ID
+</th>
+
+
+<td>
+{{ student["id"] }}
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= ACADEMIC INFORMATION ================= -->
+
+
+<div class="profile-box">
+
+
+<h2>
+Academic Information
+</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+Application ID
+</th>
+
+
+<td>
+APP{{ student["id"] }}
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<th>
+Course
+</th>
+
+
+<td>
+B.Tech Computer Science Engineering
+</td>
+
+
+</tr>
+
+
+
+
+<tr>
+
+<th>
+Admission Status
+</th>
+
+
+<td>
+
+
+{% if status %}
+
+<span class="status-approved">
+
+{{ status["status"] }}
+
+</span>
+
+
+{% else %}
+
+
+<span>
+Not Submitted
+</span>
+
+
+{% endif %}
+
+
+
+</td>
+
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= BUTTONS ================= -->
+
+
+<div class="profile-box"
+style="text-align:center;">
+
+
+
+<a href="{{ url_for('update_profile') }}"
+class="btn">
+
+<i class="fas fa-edit"></i>
+
+Update Profile Details
+
+</a>
+
+
+
+&nbsp;&nbsp;
+
+
+
+
+<a href="{{ url_for('download_application') }}"
+class="btn">
+
+<i class="fas fa-download"></i>
+
+Download Application PDF
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= FOOTER ================= -->
+
+
+<div class="footer">
+
+
+<p>
+
+© 2026 College Admission Portal | All Rights Reserved
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+
+</html>
+i need exact code but i need profile photo update option onlu accrdinglu give me the code]

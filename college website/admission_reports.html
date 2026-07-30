@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admission Reports</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+
+    <ul>
+
+        <li><a href="/admin_dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+
+        <li><a href="/manage_students"><i class="fas fa-users"></i> Manage Students</a></li>
+
+        <li><a href="/verify_documents"><i class="fas fa-file-upload"></i> Verify Documents</a></li>
+
+        <li><a href="/admission_reports"><i class="fas fa-chart-line"></i> Admission Reports</a></li>
+
+        <li><a href="/admin_logout" onclick="return confirmLogout();"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+
+    </ul>
+
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main-content">
+
+    <div class="header">
+
+        <div>
+
+            <h1>Admission Reports</h1>
+
+            <p>
+
+                Date :
+                <span id="currentDate"></span>
+
+                |
+
+                Time :
+                <span id="clock"></span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT SUMMARY -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-user-graduate fa-3x"></i>
+
+            <h3 id="studentCount">150</h3>
+
+            <p>Total Applications</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-check-circle fa-3x"></i>
+
+            <h3 id="approvedCount">95</h3>
+
+            <p>Approved</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-clock fa-3x"></i>
+
+            <h3 id="pendingCount">40</h3>
+
+            <p>Pending</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-times-circle fa-3x"></i>
+
+            <h3>15</h3>
+
+            <p>Rejected</p>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT TABLE -->
+
+    <div class="profile-box">
+
+        <h2>Department-wise Admission Report</h2>
+
+        <br>
+
+        <table>
+
+            <tr>
+
+                <th>Department</th>
+
+                <th>Total</th>
+
+                <th>Approved</th>
+
+                <th>Pending</th>
+
+                <th>Rejected</th>
+
+            </tr>
+
+            <tr>
+
+                <td>Computer Science Engineering</td>
+
+                <td>50</td>
+
+                <td>40</td>
+
+                <td>8</td>
+
+                <td>2</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Electronics & Communication</td>
+
+                <td>30</td>
+
+                <td>22</td>
+
+                <td>6</td>
+
+                <td>2</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Electrical & Electronics</td>
+
+                <td>20</td>
+
+                <td>15</td>
+
+                <td>4</td>
+
+                <td>1</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Mechanical Engineering</td>
+
+                <td>25</td>
+
+                <td>12</td>
+
+                <td>10</td>
+
+                <td>3</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Civil Engineering</td>
+
+                <td>15</td>
+
+                <td>6</td>
+
+                <td>7</td>
+
+                <td>2</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Information Technology</td>
+
+                <td>10</td>
+
+                <td>8</td>
+
+                <td>1</td>
+
+                <td>1</td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- RECENT REPORTS -->
+
+    <div class="profile-box">
+
+        <h2>Recent Admission Activities</h2>
+
+        <br>
+
+        <table>
+
+            <tr>
+
+                <th>Application ID</th>
+
+                <th>Student Name</th>
+
+                <th>Course</th>
+
+                <th>Status</th>
+
+                <th>Date</th>
+
+            </tr>
+
+            <tr>
+
+                <td>APP1001</td>
+
+                <td>Rahul Kumar</td>
+
+                <td>CSE</td>
+
+                <td>Approved</td>
+
+                <td>29-07-2026</td>
+
+            </tr>
+
+            <tr>
+
+                <td>APP1002</td>
+
+                <td>Priya Sharma</td>
+
+                <td>ECE</td>
+
+                <td>Pending</td>
+
+                <td>29-07-2026</td>
+
+            </tr>
+
+            <tr>
+
+                <td>APP1003</td>
+
+                <td>Arjun Reddy</td>
+
+                <td>IT</td>
+
+                <td>Approved</td>
+
+                <td>28-07-2026</td>
+
+            </tr>
+
+            <tr>
+
+                <td>APP1004</td>
+
+                <td>Sneha Patel</td>
+
+                <td>EEE</td>
+
+                <td>Rejected</td>
+
+                <td>28-07-2026</td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- EXPORT BUTTONS -->
+
+    <div class="profile-box" style="text-align:center;">
+
+        <button class="btn"
+                onclick="window.print();">
+
+            Print Report
+
+        </button>
+
+        <button class="btn">
+
+            Export PDF
+
+        </button>
+
+        <button class="btn">
+
+            Export Excel
+
+        </button>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <p>
+
+            © 2026 College Admission Portal | Admission Reports
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>
